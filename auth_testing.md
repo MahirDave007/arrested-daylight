@@ -1,0 +1,6 @@
+# Clerk testing notes (preview, dev instance)
+- Bot protection blocks headless sign-in/up: don't automate the form. Use backend API session tokens / sign_in_tokens ticket via window.Clerk in page JS.
+- Create a test user via POST https://api.clerk.com/v1/users {"email_address":[...],"skip_password_checks":true,"password":"..."} with CLERK_SECRET_KEY from the backend env (never print it; do not cat backend/.env). Always send header User-Agent: emergent-test.
+- Session token: POST /sessions {user_id} then POST /sessions/{id}/tokens {"expires_in_seconds":600} -> jwt. Ticket: POST /sign_in_tokens {user_id, expires_in_seconds:600}.
+- In the browser (on <preview>/sign-in, after window.Clerk?.loaded): si = await window.Clerk.client.signIn.create({strategy:"ticket", ticket}); await window.Clerk.setActive({session: si.createdSessionId}).
+- Admin = Clerk user with VERIFIED email in backend env ADMIN_EMAIL (arresteddaylightsign@gmail.com). To test admin: create a Clerk user with that email, test, then DELETE the Clerk user (DELETE /users/{id}) so the real owner can sign in later. A user with another email must get 403 on /api/admin/*; no token -> 401.
