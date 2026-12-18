@@ -1,0 +1,42 @@
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+/* Remove default App centering */
+.App {
+    min-height: 100vh;
+}
+/* Button hover effects */
+button {
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+button:hover {
+    transform: translateY(-1px);
+}
+button:active {
+    transform: translateY(0);
+}
+/* Input focus effects */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+/* Card animations */
+.card-hover {
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card-hover:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+}
+/* Image loading effect */
+img {
+    transition: opacity 0.3s ease;
+}
+/* Selection styling */
+::selection {
+    background-color: rgba(59, 130, 246, 0.2);
+    color: inherit;
+}
